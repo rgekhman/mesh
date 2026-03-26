@@ -1,0 +1,36 @@
+config:
+  lora:
+    region: US
+    usePreset: true
+    hopLimit: 3
+    txEnabled: true
+    txPower: 30
+    sx126xRxBoostedGain: true
+    configOkToMqtt: true
+
+  position:
+    fixedPosition: true
+    positionBroadcastSecs: 3600
+    positionBroadcastSmartEnabled: true
+    broadcastSmartMinimumDistance: 100
+    broadcastSmartMinimumIntervalSecs: 30
+
+module_config:
+  mqtt:
+    enabled: true
+    address: mqtt.meshtastic.org
+    username: meshdev
+    password: large4cats
+    encryptionEnabled: true
+    jsonEnabled: true
+    mapReportingEnabled: true
+    proxyToClientEnabled: false
+    root: msh/US
+    mapReportSettings:
+      positionPrecision: 14
+      publishIntervalSecs: 3600
+
+location:
+  lat: 41.0189863
+  lon: -73.798188
+  alt: 184
