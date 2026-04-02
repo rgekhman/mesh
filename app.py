@@ -1,3 +1,7 @@
+#
+# Meshtastic MQTT Dashboard
+# pip install -r requirements.txt
+
 import json
 import time
 import queue
@@ -19,7 +23,8 @@ CLIENT_ID = "streamlit-mesh-dashboard"
 NODE_MAP = {
     3442096863: "OrSensor01",
     1770370548: "OrGateway01",
-    40757589: "OrSensor02",
+    4156545660: "OrSensor02",
+    40757589: "OrSensor03"
 }
 
 def get_node_name(node_id):
@@ -110,7 +115,7 @@ def drain_queue(runtime: MqttRuntime):
         st.session_state.last_update = item["timestamp"]
         updated = True
 
-    max_messages = 10
+    max_messages = 100
     if len(st.session_state.messages) > max_messages:
         st.session_state.messages = st.session_state.messages[-max_messages:]
 
@@ -178,7 +183,7 @@ else:
 
 st.subheader("Raw Message Log")
 if st.session_state.messages:
-    for msg in reversed(st.session_state.messages[-10:]):
+    for msg in reversed(st.session_state.messages[-100:]):
         with st.expander(f'{msg["timestamp"]} | {msg["topic"]}'):
             st.json(msg["payload"])
 
